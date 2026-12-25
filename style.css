@@ -1,0 +1,639 @@
+/* =========================================================
+   Serendib - Sri Lanka Tourism Stylesheet
+   Works alongside Bootstrap 5.
+   Easy to customize by editing the color variables below.
+   ========================================================= */
+
+:root {
+  /* 60% neutral canvas, 30% structural surfaces, 10% accent */
+  --bg-canvas: #FAF9F6;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F2EFE9;
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --text-muted: #71717A;
+  --border-hairline: #E7E5DE;
+  --accent-emerald: #134E4A;
+  --accent-emerald-hover: #0F3D3A;
+  --accent-brass: #9A6B2F;
+
+  /* Two-font pairing */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Consistent radius and spacing */
+  --radius-card: 12px;
+  --radius-control: 8px;
+}
+
+/* Base typography and smooth rendering */
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible keyboard focus outline */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--accent-emerald);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------
+   Top Navigation Bar (3 clean zones, compact height)
+   --------------------------------------------------------- */
+.site-navbar {
+  background-color: rgba(250, 249, 246, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-hairline);
+  min-height: 68px;
+}
+
+.navbar-brand-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar-brand-wordmark:hover {
+  color: var(--accent-emerald);
+}
+
+.site-nav-link {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 0.45rem 0.75rem;
+  white-space: nowrap;
+  position: relative;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.site-nav-link:hover,
+.site-nav-link.active {
+  color: var(--text-primary);
+}
+
+.site-nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.1rem;
+  height: 1.5px;
+  background-color: var(--accent-emerald);
+}
+
+.btn-emerald {
+  background-color: var(--accent-emerald);
+  color: #FFFFFF;
+  border: 1px solid var(--accent-emerald);
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.52rem 1.15rem;
+  white-space: nowrap;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.btn-emerald:hover {
+  background-color: var(--accent-emerald-hover);
+  border-color: var(--accent-emerald-hover);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.btn-outline-stone {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.52rem 1.15rem;
+  white-space: nowrap;
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+
+.btn-outline-stone:hover {
+  background-color: var(--bg-subtle);
+  border-color: #D4D1C7;
+  color: var(--text-primary);
+}
+
+/* Mobile touch-friendly menu button */
+.navbar-toggler {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
+  padding: 0.4rem 0.65rem;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+/* ---------------------------------------------------------
+   Home Hero Section
+   --------------------------------------------------------- */
+.hero-banner {
+  position: relative;
+  min-height: 76vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background-color: #162724;
+}
+
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+/* Measured contrast scrim so white text stays crisp */
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 20, 18, 0.84) 0%,
+    rgba(10, 20, 18, 0.45) 48%,
+    rgba(10, 20, 18, 0.14) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 4.5rem 0 3.75rem;
+  color: #FFFFFF;
+}
+
+.hero-kicker {
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 0.85rem;
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  color: #FFFFFF;
+  font-size: clamp(2.3rem, 4.8vw, 4rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  max-width: 16ch;
+}
+
+.hero-subtitle {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 1.05rem;
+  max-width: 52ch;
+  line-height: 1.6;
+}
+
+.btn-hero-primary {
+  background-color: #FFFFFF;
+  color: var(--text-primary);
+  border: 1px solid #FFFFFF;
+  border-radius: var(--radius-control);
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 0.72rem 1.45rem;
+  white-space: nowrap;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.btn-hero-primary:hover {
+  background-color: #F2EFE9;
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.btn-hero-secondary {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  font-size: 0.92rem;
+  padding: 0.72rem 1.45rem;
+  backdrop-filter: blur(4px);
+  white-space: nowrap;
+  transition: background-color 160ms ease;
+}
+
+.btn-hero-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+  color: #FFFFFF;
+}
+
+/* ---------------------------------------------------------
+   Stats Strip & Editorial Dividers
+   --------------------------------------------------------- */
+.stats-strip {
+  border-bottom: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.section-header-title {
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.section-kicker {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--accent-brass);
+  margin-bottom: 0.35rem;
+}
+
+/* ---------------------------------------------------------
+   Destination & Province Cards
+   Single-level elevation, hairline border, no pill clutter
+   --------------------------------------------------------- */
+.place-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 180ms ease;
+}
+
+.place-card:hover {
+  transform: translateY(-2px);
+  border-color: #CFCBC0;
+}
+
+.place-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--bg-subtle);
+}
+
+.place-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.place-card:hover .place-media img {
+  transform: scale(1.03);
+}
+
+.place-body {
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Unboxed metadata line using typographic dots */
+.meta-line {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+  margin-bottom: 0.45rem;
+}
+
+.meta-line .meta-accent {
+  color: var(--accent-emerald);
+  font-weight: 500;
+}
+
+.place-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 0.45rem;
+  line-height: 1.25;
+}
+
+.place-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin-bottom: 0.95rem;
+}
+
+.place-footer {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.best-time-text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.best-time-text strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Province index card */
+.province-tile {
+  display: block;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  padding: 1.35rem;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+  transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+}
+
+.province-tile:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-emerald);
+  background-color: #FFFFFF;
+}
+
+.province-tile-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+/* ---------------------------------------------------------
+   Filter Bar & Controls (Destinations & Gallery)
+   --------------------------------------------------------- */
+.page-header {
+  padding: 3.5rem 0 2.5rem;
+  border-bottom: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+}
+
+.filter-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  padding: 1.25rem;
+}
+
+.form-control,
+.form-select {
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  padding: 0.62rem 0.85rem;
+  min-height: 44px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #FFFFFF;
+  border-color: var(--accent-emerald);
+  box-shadow: 0 0 0 3px rgba(19, 78, 74, 0.12);
+}
+
+/* Segmented interactive filter tabs */
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter-tab-btn {
+  background-color: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
+  font-size: 0.86rem;
+  font-weight: 500;
+  padding: 0.48rem 0.95rem;
+  min-height: 40px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.filter-tab-btn:hover {
+  color: var(--text-primary);
+  border-color: #C9C5B9;
+}
+
+.filter-tab-btn.active {
+  background-color: var(--accent-emerald);
+  color: #FFFFFF;
+  border-color: var(--accent-emerald);
+}
+
+/* ---------------------------------------------------------
+   Gallery Grid & Lightbox
+   --------------------------------------------------------- */
+.gallery-tile {
+  position: relative;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  padding: 0;
+  text-align: left;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-tile:hover {
+  transform: translateY(-2px);
+}
+
+.gallery-tile-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.gallery-tile-wide .gallery-tile-media {
+  aspect-ratio: 16 / 9;
+}
+
+.gallery-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-tile:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-caption {
+  padding: 0.95rem 1.05rem;
+  background-color: var(--bg-surface);
+}
+
+/* ---------------------------------------------------------
+   Modal Detail Popup
+   --------------------------------------------------------- */
+.modal-content {
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+  background-color: var(--bg-surface);
+  overflow: hidden;
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--border-hairline);
+  padding: 1.15rem 1.4rem;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--border-hairline);
+  padding: 1rem 1.4rem;
+}
+
+.detail-image-wrap {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background-color: var(--bg-subtle);
+}
+
+.detail-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-fact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  padding: 1rem;
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+}
+
+.detail-fact-label {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-bottom: 0.15rem;
+}
+
+.detail-fact-value {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* ---------------------------------------------------------
+   Contact Page Form Card
+   --------------------------------------------------------- */
+.contact-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  padding: 2rem;
+}
+
+.contact-info-list {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.contact-info-item {
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.form-success-banner {
+  background-color: #EFF7F5;
+  border: 1px solid #B7D9D2;
+  border-radius: 10px;
+  padding: 1.25rem;
+  color: #134E4A;
+}
+
+/* ---------------------------------------------------------
+   Quiet Footer
+   --------------------------------------------------------- */
+.site-footer {
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-hairline);
+  padding: 3rem 0 2rem;
+  margin-top: 5rem;
+}
+
+.footer-link {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 150ms ease;
+}
+
+.footer-link:hover {
+  color: var(--accent-emerald);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

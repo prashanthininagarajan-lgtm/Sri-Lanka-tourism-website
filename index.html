@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Serendib — Sri Lanka Tourism Guide</title>
+    <meta
+      name="description"
+      content="Explore beaches, ancient heritage, misty tea hills, and wildlife parks across all nine provinces of Sri Lanka."
+    />
+    <meta property="og:title" content="Serendib — Sri Lanka Tourism Guide" />
+    <meta
+      property="og:description"
+      content="Explore beaches, ancient heritage, misty tea hills, and wildlife parks across all nine provinces of Sri Lanka."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Google Fonts: Fraunces (Display) and DM Sans (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap 5 CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Top Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top site-navbar">
+      <div class="container">
+        <a class="navbar-brand-wordmark" href="index.html">Serendib</a>
+
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+          aria-controls="mainNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2">
+            <li class="nav-item">
+              <a class="site-nav-link d-inline-block active" aria-current="page" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="site-nav-link d-inline-block" href="destinations.html">Destinations</a>
+            </li>
+            <li class="nav-item">
+              <a class="site-nav-link d-inline-block" href="gallery.html">Gallery</a>
+            </li>
+            <li class="nav-item">
+              <a class="site-nav-link d-inline-block" href="contact.html">Contact</a>
+            </li>
+          </ul>
+          <div class="d-flex pt-2 pt-lg-0">
+            <a href="destinations.html" class="btn btn-emerald">Explore Places</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Full-Bleed Hero Banner -->
+    <header class="hero-banner">
+      <img
+        src="images/sigiriya.jpg"
+        alt="Sunrise over Sigiriya Lion Rock ancient fortress rising above misty Sri Lankan jungle"
+        class="hero-bg-image"
+        referrerpolicy="no-referrer"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="hero-kicker">Sri Lanka Travel Guide</p>
+        <h1 class="hero-title mb-3">Ancient rock, emerald hills, endless ocean.</h1>
+        <p class="hero-subtitle mb-4">
+          Plan your journey across all nine provinces of Sri Lanka—from misty tea country and sacred temples to palm-lined surf bays and wild elephant plains.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="destinations.html" class="btn btn-hero-primary">Browse Destinations</a>
+          <a href="gallery.html" class="btn btn-hero-secondary">View Gallery</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Full-Width Summary Row -->
+    <section class="stats-strip py-4" aria-label="Island overview">
+      <div class="container">
+        <div class="row g-3 text-start">
+          <div class="col-6 col-md-3">
+            <div class="stat-value tabular-nums" id="totalPlacesCount">73</div>
+            <div class="stat-label">Curated destinations</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-value tabular-nums">9</div>
+            <div class="stat-label">Provinces covered</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-value tabular-nums">8</div>
+            <div class="stat-label">Travel categories</div>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-value">Year-Round</div>
+            <div class="stat-label">Two coastal dry seasons</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- Featured Highlights Section -->
+      <section class="py-5 my-md-3">
+        <div class="container">
+          <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+            <div>
+              <p class="section-kicker mb-1">Iconic Stops</p>
+              <h2 class="section-header-title mb-0">Featured destinations</h2>
+            </div>
+            <a href="destinations.html" class="btn btn-outline-stone align-self-start align-self-md-auto">
+              See all destinations
+            </a>
+          </div>
+
+          <!-- Cards populated automatically from places.js -->
+          <div class="row g-4" id="featuredGrid"></div>
+        </div>
+      </section>
+
+      <!-- Explore by Province Section -->
+      <section class="py-5 bg-white border-top border-bottom" style="border-color: var(--border-hairline) !important;">
+        <div class="container">
+          <div class="mb-4">
+            <p class="section-kicker mb-1">Regional Guide</p>
+            <h2 class="section-header-title mb-2">Explore all nine provinces</h2>
+            <p class="text-secondary mb-0" style="max-width: 60ch;">
+              Select any province below to jump straight to its destinations, districts, and best travel months.
+            </p>
+          </div>
+
+          <!-- Province cards populated automatically from places.js -->
+          <div class="row g-3" id="provinceGrid"></div>
+        </div>
+      </section>
+
+      <!-- Practical Seasonal Guide -->
+      <section class="py-5 my-md-3">
+        <div class="container">
+          <div class="row g-4 align-items-stretch">
+            <div class="col-12 col-lg-5">
+              <p class="section-kicker mb-1">When to Visit</p>
+              <h2 class="section-header-title mb-3">Follow the island's two dry seasons</h2>
+              <p class="text-secondary mb-4">
+                Because Sri Lanka sits close to the equator, one coast is almost always sunny while the opposite side catches gentle monsoon rains. Planning around both seasons lets you travel comfortably any month of the year.
+              </p>
+              <a href="contact.html" class="btn btn-emerald">Plan Your Trip</a>
+            </div>
+            <div class="col-12 col-lg-7">
+              <div class="row g-3 h-100">
+                <div class="col-12 col-sm-6">
+                  <div class="contact-card h-100">
+                    <p class="meta-line mb-2">
+                      <span class="meta-accent">December to April</span>
+                    </p>
+                    <h3 class="h5 font-display mb-2">West, South &amp; Hill Country</h3>
+                    <p class="text-secondary small mb-0">
+                      Calm turquoise waters in Galle, Mirissa, Unawatuna, and Bentota alongside crisp clear mornings across Sigiriya, Kandy, Ella, and Horton Plains.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <div class="contact-card h-100">
+                    <p class="meta-line mb-2">
+                      <span class="meta-accent">May to October</span>
+                    </p>
+                    <h3 class="h5 font-display mb-2">East Coast &amp; Northern Islands</h3>
+                    <p class="text-secondary small mb-0">
+                      Bright sunshine and glass-calm seas at Nilaveli, Pigeon Island, and Pasikuda, prime surf season in Arugam Bay, and elephant gatherings at Minneriya.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared "View Details" Modal Popup -->
+    <div
+      class="modal fade"
+      id="placeDetailModal"
+      tabindex="-1"
+      aria-labelledby="modalPlaceTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-4 font-display mb-0" id="modalPlaceTitle">Destination Name</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body p-4">
+            <div class="detail-image-wrap mb-4">
+              <img id="modalPlaceImage" src="" alt="" referrerpolicy="no-referrer" />
+            </div>
+
+            <div class="detail-fact-grid mb-3">
+              <div>
+                <div class="detail-fact-label">Category</div>
+                <div class="detail-fact-value" id="modalPlaceCategory"></div>
+              </div>
+              <div>
+                <div class="detail-fact-label">Best time to visit</div>
+                <div class="detail-fact-value" id="modalPlaceBestTime"></div>
+              </div>
+              <div>
+                <div class="detail-fact-label">District</div>
+                <div class="detail-fact-value" id="modalPlaceDistrict"></div>
+              </div>
+              <div>
+                <div class="detail-fact-label">Province</div>
+                <div class="detail-fact-value" id="modalPlaceProvince"></div>
+              </div>
+            </div>
+
+            <p class="fw-medium mb-2" id="modalPlaceDescription"></p>
+            <p class="text-secondary mb-0" id="modalPlaceDetails"></p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-stone" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="row g-4 justify-content-between align-items-start pb-4">
+          <div class="col-12 col-md-5">
+            <div class="navbar-brand-wordmark mb-2">Serendib</div>
+            <p class="text-secondary small mb-0" style="max-width: 40ch;">
+              An independent travel guide showcasing beaches, heritage landmarks, hill towns, and wildlife parks across Sri Lanka's nine provinces.
+            </p>
+          </div>
+          <div class="col-12 col-md-6">
+            <div class="d-flex flex-wrap gap-4 justify-content-md-end">
+              <a class="footer-link" href="index.html">Home</a>
+              <a class="footer-link" href="destinations.html">Destinations</a>
+              <a class="footer-link" href="gallery.html">Gallery</a>
+              <a class="footer-link" href="contact.html">Contact</a>
+            </div>
+          </div>
+        </div>
+        <div class="pt-3 border-top small text-muted" style="border-color: var(--border-hairline) !important;">
+          &copy; 2026 Serendib Sri Lanka Tourism Guide.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Destination Data & Interactive Logic -->
+    <script src="places.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
